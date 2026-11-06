@@ -324,6 +324,7 @@ SWIFT_CLASS_NAMED("LoggerEntry")
 @property (nonatomic) int32_t logId;
 @property (nonatomic, copy) NSString * _Nonnull pieceID;
 @property (nonatomic, copy) NSString * _Nonnull logsUid;
+/// Event JSON as stored: sealed by <code>LogCipher</code>. Read it through <code>openedJSON</code>.
 @property (nonatomic, copy) NSString * _Nonnull json;
 - (nonnull instancetype)initWithEntity:(NSEntityDescription * _Nonnull)entity insertIntoManagedObjectContext:(NSManagedObjectContext * _Nullable)context OBJC_DESIGNATED_INITIALIZER;
 @end

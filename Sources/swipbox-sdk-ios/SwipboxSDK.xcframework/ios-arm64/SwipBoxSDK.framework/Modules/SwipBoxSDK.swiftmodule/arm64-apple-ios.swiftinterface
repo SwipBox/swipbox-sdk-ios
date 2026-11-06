@@ -3,9 +3,11 @@
 // swift-module-flags: -target arm64-apple-ios13.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SwipBoxSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
 import Combine
+import CommonCrypto
 import CoreBluetooth
 import CoreData
 import CoreLocation
+import CryptoKit
 import Foundation
 import Foundation/*.Data*/
 import Network
@@ -29,7 +31,6 @@ extension Foundation.Data {
   public func setErrorMessage(message: Swift.String)
   public func getDataRecived(data: [Swift.String : Any])
   public func getPlainDataRecieved(data: [Swift.String : Any])
-  public func getaDataPinpad(data: [Swift.String : Any])
   public func dataCompleted(isDataComplete: Swift.Bool)
   public func clearHardwareJson()
   public func getJSONObject() -> Swift.Dictionary<Swift.String, Any>
@@ -40,11 +41,19 @@ extension Foundation.Data {
 }
 @objc @_inheritsConvenienceInitializers public class BLELockerWrapper : ObjectiveC.NSObject {
   public static let shared: SwipBoxSDK.BLELockerWrapper
-  public var bleLockerCallbackDelegate: (any SwipBoxSDK.BLELockerCallBackDelegate)?
+  weak public var bleLockerCallbackDelegate: (any SwipBoxSDK.BLELockerCallBackDelegate)?
   public var compartmentId: Swift.Int
   @objc override dynamic public init()
   @objc deinit
   public func startScan()
+  public func setActor(actor: Swift.String)
+  public func clearKeys()
+  public func openDoor(uid: Swift.String)
+  public func startTest(testType: Swift.Int, uid: Swift.String)
+  public func stopTest(testType: Swift.Int, uid: Swift.String)
+  public func connectPinPad(uid: Swift.String)
+  public func startBLEScan(discoverHardwareType: Swift.Int, isValidateFromServer: Swift.Bool)
+  public func startBLEScan(bleScanTimeout: Swift.Int, discoverHardwareType: Swift.Int, isValidateFromServer: Swift.Bool)
   public func stopScan()
   public func isAuthenticated(uid: Swift.String) -> Swift.Bool
   public func getConnectedUIDs() -> [Swift.String]
@@ -60,7 +69,7 @@ extension Foundation.Data {
   public func disconnect(uid: Swift.String)
   public func openCompartment(bleLockerData: Swift.String)
 }
-public protocol BLELockerCallBackDelegate {
+public protocol BLELockerCallBackDelegate : AnyObject {
   func onCompartmentStatusChanged(uid: Swift.String, compartmentId: Swift.Int, state: Swift.Int)
   func onConnectionStatusChanged(uid: Swift.String, status: Swift.Int)
   func onError(uid: Swift.String, isHardwareError: Swift.Bool, errorCode: Swift.Int)
@@ -71,11 +80,18 @@ public protocol BLELockerCallBackDelegate {
   func onStatusAvailable(uid: Swift.String, bytes: [Swift.UInt8])
   func onInformativeEventReceive(uid: Swift.String, event: Swift.Int)
   func onDeviceScan(JSONObject: [Swift.String : Any])
-  func onPINsWritingProgress(uid: Swift.String, percentage: Swift.Int)
+  func onPINsWritingProgress(uid: Swift.String, percentage: Swift.Int, total: Swift.Int, error: Swift.Bool)
+  func onPINPadModemTestState(uid: Swift.String, type: Swift.Int, state: Swift.Int)
+  func onPINPadKeyPressed(uid: Swift.String, buttonIndex: Swift.Int)
+  func onServicePointLockerFound(uid: Swift.String, spLockers: [[Swift.String : Any]])
+  func onSyncHardwareData(uid: Swift.String, state: Swift.Bool)
 }
 extension SwipBoxSDK.BLELockerCallBackDelegate {
   public func onDataAvailable(uid: Swift.String, jsonData: Swift.Dictionary<Swift.String, Any>)
   public func onDataAvailable(uid: Swift.String, jsonData: [Swift.Dictionary<Swift.String, Any>])
+  public func onPINPadModemTestState(uid: Swift.String, type: Swift.Int, state: Swift.Int)
+  public func onPINPadKeyPressed(uid: Swift.String, buttonIndex: Swift.Int)
+  public func onServicePointLockerFound(uid: Swift.String, spLockers: [[Swift.String : Any]])
 }
 @_hasMissingDesignatedInitializers public class LockerConstant {
   public func getErrorMessage(errorCode: Swift.Int) -> Swift.String
@@ -91,6 +107,7 @@ public enum LockerConstants {
     case STATUS_REMOTE_DEVICE_DISCONNECTED
     case STATUS_DEVICE_OUT_OF_RANGE
     case STATUS_FAILED_AUTH_RESPONSE
+    case STATUS_FAILED_OPEN_COMPARTMENT_RESPONSE
     case STATUS_DEVICE_NOT_FOUND
     case STATUS_DEVICE_AT_WRONG_SERVICE_POINT_WRT_DISTANCE
     case STATUS_DEVICE_AT_WRONG_SERVICE_POINT_WRT_BLE_SCAN
@@ -109,6 +126,42 @@ public enum LockerConstants {
     case INFORMATIVE_EVENT_REQUIRED_DEVICE_FOUND
     case INFORMATIVE_EVENT_CONNECTION_RETRY_DUE_TO_MTU_SERVICES_FAILURE
     case INFORMATIVE_EVENT_LOCKER_AUTHENTICATED
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.Int)
+    #endif
+    public typealias RawValue = Swift.Int
+    public var rawValue: Swift.Int {
+      get
+    }
+  }
+  public enum InformativeEvent : Swift.Int {
+    case pinpadReadyForTest
+    case pinpadNotReadyForTest
+    case invalidTest
+    case modemTestStarted
+    case modemTestFailed
+    case modemTestCompleted
+    case pinpadSynchronizationTestStarted
+    case pinpadSynchronizationTestCompleted
+    case pinpadSynchronizationTestInvalidDevice
+    case buttonTestStarted
+    case buttonTestFailed
+    case testStopped
+    case testAlreadyInProgress
+    case executePieceFirst
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.Int)
+    #endif
+    public typealias RawValue = Swift.Int
+    public var rawValue: Swift.Int {
+      get
+    }
+  }
+  public enum EventLoggedOnServer : Swift.Int {
+    case pinpadButtonTestExecuted
+    case pinpadConnectionTestExecuted
+    case pinpadModemTestExecuted
+    case pinpadCompartmentOpened
     #if compiler(>=5.3) && $NonescapableTypes
     public init?(rawValue: Swift.Int)
     #endif
@@ -203,6 +256,12 @@ extension SwipBoxSDK.LoggerEntry {
 extension SwipBoxSDK.LockerConstants.General : Swift.Equatable {}
 extension SwipBoxSDK.LockerConstants.General : Swift.Hashable {}
 extension SwipBoxSDK.LockerConstants.General : Swift.RawRepresentable {}
+extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.Equatable {}
+extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.Hashable {}
+extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.RawRepresentable {}
+extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.Equatable {}
+extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.Hashable {}
+extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.RawRepresentable {}
 extension SwipBoxSDK.LockerConstants.HardwareError : Swift.Equatable {}
 extension SwipBoxSDK.LockerConstants.HardwareError : Swift.Hashable {}
 extension SwipBoxSDK.LockerConstants.HardwareError : Swift.RawRepresentable {}
