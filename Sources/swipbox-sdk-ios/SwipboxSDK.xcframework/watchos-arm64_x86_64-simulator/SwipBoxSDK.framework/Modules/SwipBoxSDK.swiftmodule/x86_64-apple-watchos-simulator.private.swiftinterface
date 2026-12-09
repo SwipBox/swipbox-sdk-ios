@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
-// swift-module-flags: -target x86_64-apple-watchos8.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SwipBoxSDK
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target x86_64-apple-watchos9.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SwipBoxSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import Combine
 import CommonCrypto
 import CoreBluetooth
@@ -20,97 +20,157 @@ import WatchKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+import os.log
+import os
 import zlib
-extension Foundation.Data {
-  public var isGzipped: Swift.Bool {
+public enum LogLevel : Swift::Int, Swift::Comparable, Swift::CaseIterable, Swift::CustomStringConvertible {
+  case verbose
+  case debug
+  case info
+  case warning
+  case error
+  public static func < (lhs: SwipBoxSDK::LogLevel, rhs: SwipBoxSDK::LogLevel) -> Swift::Bool
+  public var name: Swift::String {
     get
   }
-  public func gunzipped() throws -> Foundation.Data
+  public var description: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [SwipBoxSDK::LogLevel]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [SwipBoxSDK::LogLevel] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
 }
-@objc @_inheritsConvenienceInitializers public class DataModelHardware : ObjectiveC.NSObject {
-  public func setLockerUID(uid: Swift.String)
-  public func setErrorMessage(message: Swift.String)
-  public func getDataRecived(data: [Swift.String : Any])
-  public func getPlainDataRecieved(data: [Swift.String : Any])
-  public func dataCompleted(isDataComplete: Swift.Bool)
+public struct LogEntry : Swift::Equatable {
+  public let timestamp: Foundation::Date
+  public let level: SwipBoxSDK::LogLevel
+  public let category: Swift::String
+  public let message: Swift::String
+  public let file: Swift::String
+  public let function: Swift::String
+  public let line: Swift::Int
+  public let thread: Swift::String
+  public init(timestamp: Foundation::Date = Date(), level: SwipBoxSDK::LogLevel, category: Swift::String, message: Swift::String, file: Swift::String = "", function: Swift::String = "", line: Swift::Int = 0, thread: Swift::String = "")
+  public static func == (a: SwipBoxSDK::LogEntry, b: SwipBoxSDK::LogEntry) -> Swift::Bool
+}
+public protocol LogSink : AnyObject {
+  func receive(_ entry: SwipBoxSDK::LogEntry)
+}
+public enum SwipBoxLog {
+  public static let subsystem: Swift::String
+  public static let consoleSink: any SwipBoxSDK::LogSink
+  public static var isEnabled: Swift::Bool {
+    get
+    set
+  }
+  public static var minimumLevel: SwipBoxSDK::LogLevel {
+    get
+    set
+  }
+  public static var sinks: [any SwipBoxSDK::LogSink] {
+    get
+  }
+  public static func addSink(_ sink: any SwipBoxSDK::LogSink)
+  public static func removeSink(_ sink: any SwipBoxSDK::LogSink)
+}
+final public class OSLogSink : SwipBoxSDK::LogSink {
+  public init(subsystem: Swift::String = SwipBoxLog.subsystem)
+  final public func receive(_ entry: SwipBoxSDK::LogEntry)
+  @objc deinit
+}
+extension Foundation::Data {
+  public var isGzipped: Swift::Bool {
+    get
+  }
+  public func gunzipped() throws -> Foundation::Data
+}
+@objc @_inheritsConvenienceInitializers public class DataModelHardware : ObjectiveC::NSObject {
+  public func setLockerUID(uid: Swift::String)
+  public func setErrorMessage(message: Swift::String)
+  public func getDataRecived(data: [Swift::String : Any])
+  public func getPlainDataRecieved(data: [Swift::String : Any])
+  public func dataCompleted(isDataComplete: Swift::Bool)
   public func clearHardwareJson()
-  public func getJSONObject() -> Swift.Dictionary<Swift.String, Any>
-  public func getJSONArray() -> [Swift.Dictionary<Swift.String, Any>]
-  public func getPinPadData() -> [Swift.Dictionary<Swift.String, Any>]
+  public func getJSONObject() -> Swift::Dictionary<Swift::String, Any>
+  public func getJSONArray() -> [Swift::Dictionary<Swift::String, Any>]
+  public func getPinPadData() -> [Swift::Dictionary<Swift::String, Any>]
   @objc override dynamic public init()
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers public class BLELockerWrapper : ObjectiveC.NSObject {
-  public static let shared: SwipBoxSDK.BLELockerWrapper
-  weak public var bleLockerCallbackDelegate: (any SwipBoxSDK.BLELockerCallBackDelegate)?
-  public var compartmentId: Swift.Int
+@objc @_inheritsConvenienceInitializers public class BLELockerWrapper : ObjectiveC::NSObject {
+  public static let shared: SwipBoxSDK::BLELockerWrapper
+  weak public var bleLockerCallbackDelegate: (any SwipBoxSDK::BLELockerCallBackDelegate)?
+  public var compartmentId: Swift::Int
   @objc override dynamic public init()
   @objc deinit
   public func startScan()
-  public func setActor(actor: Swift.String)
+  public func setActor(actor: Swift::String)
   public func clearKeys()
-  public func openDoor(uid: Swift.String)
-  public func startTest(testType: Swift.Int, uid: Swift.String)
-  public func stopTest(testType: Swift.Int, uid: Swift.String)
-  public func connectPinPad(uid: Swift.String)
-  public func startBLEScan(discoverHardwareType: Swift.Int, isValidateFromServer: Swift.Bool)
-  public func startBLEScan(bleScanTimeout: Swift.Int, discoverHardwareType: Swift.Int, isValidateFromServer: Swift.Bool)
+  public func openDoor(uid: Swift::String)
+  public func startTest(testType: Swift::Int, uid: Swift::String)
+  public func stopTest(testType: Swift::Int, uid: Swift::String)
+  public func connectPinPad(uid: Swift::String)
+  public func startBLEScan(discoverHardwareType: Swift::Int, isValidateFromServer: Swift::Bool)
+  public func startBLEScan(bleScanTimeout: Swift::Int, discoverHardwareType: Swift::Int, isValidateFromServer: Swift::Bool)
   public func stopScan()
-  public func isAuthenticated(uid: Swift.String) -> Swift.Bool
-  public func getConnectedUIDs() -> [Swift.String]
-  public func getHardwareData(isRawData: Swift.Bool) -> Any
-  public func getPinPadData() -> [Swift.Dictionary<Swift.String, Any>]
+  public func isAuthenticated(uid: Swift::String) -> Swift::Bool
+  public func getConnectedUIDs() -> [Swift::String]
+  public func getHardwareData(isRawData: Swift::Bool) -> Any
+  public func getPinPadData() -> [Swift::Dictionary<Swift::String, Any>]
   public func clearHardwareJsonData()
-  public func connect(bleLockerData: Swift.String)
-  public func connect(uID currentParcelModelUID: Swift.String, spID: Swift.String)
-  public func connectAndOpenCompartment(bleLockerData: Swift.String)
+  public func connect(bleLockerData: Swift::String)
+  public func connect(uID currentParcelModelUID: Swift::String, spID: Swift::String)
+  public func connectAndOpenCompartment(bleLockerData: Swift::String)
   public func disconnect()
   public func disconnectForAllUnknownConnections()
-  public func isExecutingc30(uid: Swift.String) -> Swift.Bool
-  public func disconnect(uid: Swift.String)
-  public func openCompartment(bleLockerData: Swift.String)
+  public func isExecutingc30(uid: Swift::String) -> Swift::Bool
+  public func disconnect(uid: Swift::String)
+  public func openCompartment(bleLockerData: Swift::String)
 }
-extension SwipBoxSDK.BLELockerWrapper : SwipBoxSDK.SharedConnectivityServiceDelegate {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public func didFinishFileTransfer(success: Swift.Bool, fileURL: Foundation.URL, error: (any Swift.Error)?, metadata: [Swift.String : Any]?)
-  #endif
-  public func onMessageReceived(data: [Swift.String : Any])
-  public func onMessageReceivedWithReply(data: [Swift.String : Any], replyHandler: @escaping ([Swift.String : Any]) -> Swift.Void)
-  public func onRequestQueuedOffline(data: [Swift.String : Any])
-  public func onRequestExecutedDirectly(data: [Swift.String : Any])
-  public func onRequestSentToPhone(data: [Swift.String : Any])
-  public func onErrorFromInternet(_ error: any Swift.Error)
+extension SwipBoxSDK::BLELockerWrapper : SwipBoxSDK::SharedConnectivityServiceDelegate {
+  public func didFinishFileTransfer(success: Swift::Bool, fileURL: Foundation::URL, error: (any Swift::Error)?, metadata: [Swift::String : Any]?)
+  public func onMessageReceived(data: [Swift::String : Any])
+  public func onMessageReceivedWithReply(data: [Swift::String : Any], replyHandler: @escaping ([Swift::String : Any]) -> Swift::Void)
+  public func onRequestQueuedOffline(data: [Swift::String : Any])
+  public func onRequestExecutedDirectly(data: [Swift::String : Any])
+  public func onRequestSentToPhone(data: [Swift::String : Any])
+  public func onErrorFromInternet(_ error: any Swift::Error)
 }
 public protocol BLELockerCallBackDelegate : AnyObject {
-  func onCompartmentStatusChanged(uid: Swift.String, compartmentId: Swift.Int, state: Swift.Int)
-  func onConnectionStatusChanged(uid: Swift.String, status: Swift.Int)
-  func onError(uid: Swift.String, isHardwareError: Swift.Bool, errorCode: Swift.Int)
-  func onDataAvailable(uid: Swift.String, jsonData: Swift.Dictionary<Swift.String, Any>)
-  func onDataAvailable(uid: Swift.String, jsonData: [Swift.Dictionary<Swift.String, Any>])
-  func onFirmwareUpdateInProgress(percentage: Swift.Int)
-  func onOpenCompartmentDetected(uid: Swift.String, ids: [Swift.Int])
-  func onStatusAvailable(uid: Swift.String, bytes: [Swift.UInt8])
-  func onInformativeEventReceive(uid: Swift.String, event: Swift.Int)
-  func onDeviceScan(JSONObject: [Swift.String : Any])
-  func onPINsWritingProgress(uid: Swift.String, percentage: Swift.Int, total: Swift.Int, error: Swift.Bool)
-  func onPINPadModemTestState(uid: Swift.String, type: Swift.Int, state: Swift.Int)
-  func onPINPadKeyPressed(uid: Swift.String, buttonIndex: Swift.Int)
-  func onServicePointLockerFound(uid: Swift.String, spLockers: [[Swift.String : Any]])
-  func onSyncHardwareData(uid: Swift.String, state: Swift.Bool)
+  func onCompartmentStatusChanged(uid: Swift::String, compartmentId: Swift::Int, state: Swift::Int)
+  func onConnectionStatusChanged(uid: Swift::String, status: Swift::Int)
+  func onError(uid: Swift::String, isHardwareError: Swift::Bool, errorCode: Swift::Int)
+  func onDataAvailable(uid: Swift::String, jsonData: Swift::Dictionary<Swift::String, Any>)
+  func onDataAvailable(uid: Swift::String, jsonData: [Swift::Dictionary<Swift::String, Any>])
+  func onFirmwareUpdateInProgress(percentage: Swift::Int)
+  func onOpenCompartmentDetected(uid: Swift::String, ids: [Swift::Int])
+  func onStatusAvailable(uid: Swift::String, bytes: [Swift::UInt8])
+  func onInformativeEventReceive(uid: Swift::String, event: Swift::Int)
+  func onDeviceScan(JSONObject: [Swift::String : Any])
+  func onPINsWritingProgress(uid: Swift::String, percentage: Swift::Int, total: Swift::Int, error: Swift::Bool)
+  func onPINPadModemTestState(uid: Swift::String, type: Swift::Int, state: Swift::Int)
+  func onPINPadKeyPressed(uid: Swift::String, buttonIndex: Swift::Int)
+  func onServicePointLockerFound(uid: Swift::String, spLockers: [[Swift::String : Any]])
+  func onSyncHardwareData(uid: Swift::String, state: Swift::Bool)
 }
-extension SwipBoxSDK.BLELockerCallBackDelegate {
-  public func onDataAvailable(uid: Swift.String, jsonData: Swift.Dictionary<Swift.String, Any>)
-  public func onDataAvailable(uid: Swift.String, jsonData: [Swift.Dictionary<Swift.String, Any>])
-  public func onPINPadModemTestState(uid: Swift.String, type: Swift.Int, state: Swift.Int)
-  public func onPINPadKeyPressed(uid: Swift.String, buttonIndex: Swift.Int)
-  public func onServicePointLockerFound(uid: Swift.String, spLockers: [[Swift.String : Any]])
+extension SwipBoxSDK::BLELockerCallBackDelegate {
+  public func onDataAvailable(uid: Swift::String, jsonData: Swift::Dictionary<Swift::String, Any>)
+  public func onDataAvailable(uid: Swift::String, jsonData: [Swift::Dictionary<Swift::String, Any>])
+  public func onPINPadModemTestState(uid: Swift::String, type: Swift::Int, state: Swift::Int)
+  public func onPINPadKeyPressed(uid: Swift::String, buttonIndex: Swift::Int)
+  public func onServicePointLockerFound(uid: Swift::String, spLockers: [[Swift::String : Any]])
 }
 @_hasMissingDesignatedInitializers public class LockerConstant {
-  public func getErrorMessage(errorCode: Swift.Int) -> Swift.String
+  public func getErrorMessage(errorCode: Swift::Int) -> Swift::String
   @objc deinit
 }
 public enum LockerConstants {
-  public enum General : Swift.Int {
+  public enum General : Swift::Int {
     case STATUS_DEVICE_CONNECTED
     case STATUS_DEVICE_DISCONNECTED
     case STATUS_DEVICE_NOT_CONNECTED_YET
@@ -138,15 +198,13 @@ public enum LockerConstants {
     case INFORMATIVE_EVENT_REQUIRED_DEVICE_FOUND
     case INFORMATIVE_EVENT_CONNECTION_RETRY_DUE_TO_MTU_SERVICES_FAILURE
     case INFORMATIVE_EVENT_LOCKER_AUTHENTICATED
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  public enum InformativeEvent : Swift.Int {
+  public enum InformativeEvent : Swift::Int {
     case pinpadReadyForTest
     case pinpadNotReadyForTest
     case invalidTest
@@ -161,28 +219,24 @@ public enum LockerConstants {
     case testStopped
     case testAlreadyInProgress
     case executePieceFirst
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  public enum EventLoggedOnServer : Swift.Int {
+  public enum EventLoggedOnServer : Swift::Int {
     case pinpadButtonTestExecuted
     case pinpadConnectionTestExecuted
     case pinpadModemTestExecuted
     case pinpadCompartmentOpened
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  public enum HardwareError : Swift.Int {
+  public enum HardwareError : Swift::Int {
     case GENERIC_ERROR
     case INPUT_DATA_ERROR
     case GUID_ERROR
@@ -201,26 +255,22 @@ public enum LockerConstants {
     case FIRMWARE_ERROR
     case PARAMETER_ERROR
     case ERROR_INVALID_AUTH_SESSION
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.Int
-    public var rawValue: Swift.Int {
+    public init?(rawValue: Swift::Int)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
       get
     }
   }
-  public enum Activity : Swift.String {
+  public enum Activity : Swift::String {
     case CURRENT_ACTIVITY_NAME
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.String)
-    #endif
-    public typealias RawValue = Swift.String
-    public var rawValue: Swift.String {
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
       get
     }
   }
 }
-public enum HardwareError : Swift.String {
+public enum HardwareError : Swift::String {
   case GENERIC_ERROR
   case INPUT_DATA_ERROR
   case GUID_ERROR
@@ -232,82 +282,74 @@ public enum HardwareError : Swift.String {
   case ES_ENCRYPTION_FAILED
   case AES_DECRYPTION_FAILED
   case SHA_FAILED
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.String)
-  #endif
-  public typealias RawValue = Swift.String
-  public var rawValue: Swift.String {
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
     get
   }
 }
-@_inheritsConvenienceInitializers @objc(LoggerEntry) nonisolated public class LoggerEntry : CoreData.NSManagedObject {
-  @objc @NSManaged nonisolated dynamic public var logId: Swift.Int32 {
+@_inheritsConvenienceInitializers @objc(LoggerEntry) nonisolated public class LoggerEntry : CoreData::NSManagedObject {
+  @objc @NSManaged nonisolated dynamic public var logId: Swift::Int32 {
     @objc get
     @objc set
   }
-  @objc @NSManaged nonisolated dynamic public var pieceID: Swift.String {
+  @objc @NSManaged nonisolated dynamic public var pieceID: Swift::String {
     @objc get
     @objc set
   }
-  @objc @NSManaged nonisolated dynamic public var logsUid: Swift.String {
+  @objc @NSManaged nonisolated dynamic public var logsUid: Swift::String {
     @objc get
     @objc set
   }
-  @objc @NSManaged nonisolated dynamic public var json: Swift.String {
+  @objc @NSManaged nonisolated dynamic public var json: Swift::String {
     @objc get
     @objc set
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc override nonisolated dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
-  #endif
+  @objc override nonisolated dynamic public init(entity: CoreData::NSEntityDescription, insertInto context: CoreData::NSManagedObjectContext?)
   @objc deinit
 }
-extension SwipBoxSDK.LoggerEntry {
-  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<SwipBoxSDK.LoggerEntry>
+extension SwipBoxSDK::LoggerEntry {
+  @nonobjc public class func fetchRequest() -> CoreData::NSFetchRequest<SwipBoxSDK::LoggerEntry>
 }
 public protocol SharedConnectivityServiceDelegate : AnyObject {
-  func onMessageReceived(data: [Swift.String : Any])
-  func onMessageReceivedWithReply(data: [Swift.String : Any], replyHandler: @escaping ([Swift.String : Any]) -> Swift.Void)
-  func onRequestQueuedOffline(data: [Swift.String : Any])
-  func onRequestExecutedDirectly(data: [Swift.String : Any])
-  func onRequestSentToPhone(data: [Swift.String : Any])
-  func onErrorFromInternet(_ error: any Swift.Error)
-  #if compiler(>=5.3) && $NonescapableTypes
-  func didFinishFileTransfer(success: Swift.Bool, fileURL: Foundation.URL, error: (any Swift.Error)?, metadata: [Swift.String : Any]?)
-  #endif
+  func onMessageReceived(data: [Swift::String : Any])
+  func onMessageReceivedWithReply(data: [Swift::String : Any], replyHandler: @escaping ([Swift::String : Any]) -> Swift::Void)
+  func onRequestQueuedOffline(data: [Swift::String : Any])
+  func onRequestExecutedDirectly(data: [Swift::String : Any])
+  func onRequestSentToPhone(data: [Swift::String : Any])
+  func onErrorFromInternet(_ error: any Swift::Error)
+  func didFinishFileTransfer(success: Swift::Bool, fileURL: Foundation::URL, error: (any Swift::Error)?, metadata: [Swift::String : Any]?)
 }
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class SharedConnectivityService : ObjectiveC.NSObject {
-  public static let shared: SwipBoxSDK.SharedConnectivityService
-  weak final public var delegate: (any SwipBoxSDK.SharedConnectivityServiceDelegate)?
-  final public func performRequest(_ data: [Swift.String : Any])
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class SharedConnectivityService : ObjectiveC::NSObject {
+  public static let shared: SwipBoxSDK::SharedConnectivityService
+  weak final public var delegate: (any SwipBoxSDK::SharedConnectivityServiceDelegate)?
+  final public func performRequest(_ data: [Swift::String : Any])
   final public func retryQueuedRequests()
   @objc deinit
 }
-extension SwipBoxSDK.SharedConnectivityService : WatchConnectivity.WCSessionDelegate {
-  @objc final public func session(_ session: WatchConnectivity.WCSession, didReceiveMessage message: [Swift.String : Any])
-  @objc final public func session(_ session: WatchConnectivity.WCSession, didReceiveMessage message: [Swift.String : Any], replyHandler: @escaping ([Swift.String : Any]) -> Swift.Void)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc final public func session(_ session: WatchConnectivity.WCSession, didFinish fileTransfer: WatchConnectivity.WCSessionFileTransfer, error: (any Swift.Error)?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc final public func session(_ session: WatchConnectivity.WCSession, activationDidCompleteWith activationState: WatchConnectivity.WCSessionActivationState, error: (any Swift.Error)?)
-  #endif
+extension SwipBoxSDK::SharedConnectivityService : WatchConnectivity::WCSessionDelegate {
+  @objc final public func session(_ session: WatchConnectivity::WCSession, didReceiveMessage message: [Swift::String : Any])
+  @objc final public func session(_ session: WatchConnectivity::WCSession, didReceiveMessage message: [Swift::String : Any], replyHandler: @escaping ([Swift::String : Any]) -> Swift::Void)
+  @objc final public func session(_ session: WatchConnectivity::WCSession, didFinish fileTransfer: WatchConnectivity::WCSessionFileTransfer, error: (any Swift::Error)?)
+  @objc final public func session(_ session: WatchConnectivity::WCSession, activationDidCompleteWith activationState: WatchConnectivity::WCSessionActivationState, error: (any Swift::Error)?)
 }
-extension SwipBoxSDK.LockerConstants.General : Swift.Equatable {}
-extension SwipBoxSDK.LockerConstants.General : Swift.Hashable {}
-extension SwipBoxSDK.LockerConstants.General : Swift.RawRepresentable {}
-extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.Equatable {}
-extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.Hashable {}
-extension SwipBoxSDK.LockerConstants.InformativeEvent : Swift.RawRepresentable {}
-extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.Equatable {}
-extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.Hashable {}
-extension SwipBoxSDK.LockerConstants.EventLoggedOnServer : Swift.RawRepresentable {}
-extension SwipBoxSDK.LockerConstants.HardwareError : Swift.Equatable {}
-extension SwipBoxSDK.LockerConstants.HardwareError : Swift.Hashable {}
-extension SwipBoxSDK.LockerConstants.HardwareError : Swift.RawRepresentable {}
-extension SwipBoxSDK.LockerConstants.Activity : Swift.Equatable {}
-extension SwipBoxSDK.LockerConstants.Activity : Swift.Hashable {}
-extension SwipBoxSDK.LockerConstants.Activity : Swift.RawRepresentable {}
-extension SwipBoxSDK.HardwareError : Swift.Equatable {}
-extension SwipBoxSDK.HardwareError : Swift.Hashable {}
-extension SwipBoxSDK.HardwareError : Swift.RawRepresentable {}
+extension SwipBoxSDK::LogLevel : Swift::Hashable {}
+extension SwipBoxSDK::LogLevel : Swift::RawRepresentable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::General : Swift::Equatable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::General : Swift::Hashable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::General : Swift::RawRepresentable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::InformativeEvent : Swift::Equatable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::InformativeEvent : Swift::Hashable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::InformativeEvent : Swift::RawRepresentable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::EventLoggedOnServer : Swift::Equatable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::EventLoggedOnServer : Swift::Hashable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::EventLoggedOnServer : Swift::RawRepresentable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::HardwareError : Swift::Equatable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::HardwareError : Swift::Hashable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::HardwareError : Swift::RawRepresentable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::Activity : Swift::Equatable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::Activity : Swift::Hashable {}
+extension SwipBoxSDK::LockerConstants.SwipBoxSDK::Activity : Swift::RawRepresentable {}
+extension SwipBoxSDK::HardwareError : Swift::Equatable {}
+extension SwipBoxSDK::HardwareError : Swift::Hashable {}
+extension SwipBoxSDK::HardwareError : Swift::RawRepresentable {}

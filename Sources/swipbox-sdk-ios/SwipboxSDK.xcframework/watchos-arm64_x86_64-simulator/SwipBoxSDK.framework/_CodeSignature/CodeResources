@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/SwipBoxSDK-Swift.h</key>
 		<data>
-		oFV5HA+MbmKNYu002sSReNziQyM=
+		JlQU9BPrvgI5wUivOoUMF0c3rCI=
 		</data>
 		<key>Headers/SwipBoxSDK.h</key>
 		<data>
@@ -14,55 +14,55 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		b/w3KZWNE5u3acqJRpgsQn7oT8E=
+		SC6iuYYdDQGJ176SC9V84TfYrFA=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.abi.json</key>
 		<data>
-		jaKDtugr5f2n+Ich8iRFpYgIAwc=
+		aV7vZ6p3ol8GqsU7u7SSDFmehK4=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.private.swiftinterface</key>
 		<data>
-		fpKnUG6zzZ7r3LPdRvIAekRwUE8=
+		cDoz5ZntSfsNhJU984SZDXGYBN0=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftdoc</key>
 		<data>
-		Usjl/5J5aUQ3okZu5b1oD6OmncM=
+		XigE5+o/+vOhMbEppaUqe8yo4kc=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftinterface</key>
 		<data>
-		fpKnUG6zzZ7r3LPdRvIAekRwUE8=
+		cDoz5ZntSfsNhJU984SZDXGYBN0=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftmodule</key>
 		<data>
-		Ec4JTW6V+wbtkreTzB/lg/zxhZA=
+		P/L2Ggf4DwkQTAQgMJ1zt9FN5Ac=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.abi.json</key>
 		<data>
-		jaKDtugr5f2n+Ich8iRFpYgIAwc=
+		aV7vZ6p3ol8GqsU7u7SSDFmehK4=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.private.swiftinterface</key>
 		<data>
-		6XbprIwLmBBPTDmZ9XlKtgI5YIs=
+		A5naVTdN/fWdvxONR0PfPxclQRc=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftdoc</key>
 		<data>
-		CLEQU0P+eyWHotPSlUApnUFC2lY=
+		w2fe2a/6OX15QyR7jQ8kCYCBu9s=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftinterface</key>
 		<data>
-		6XbprIwLmBBPTDmZ9XlKtgI5YIs=
+		A5naVTdN/fWdvxONR0PfPxclQRc=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftmodule</key>
 		<data>
-		xCYeZ5O8plL3y0qiyW1DFyrOKa0=
+		NxQPZirtjiPneCJK3H2lNf8fnlA=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
-		2ouNz93yQukaJUc/a3bDJsabQtE=
+		NTvblni2mW/zMRvRp2ZcLFdA6h8=
 		</data>
 		<key>SwipboxLoggerDataModel.momd/CoreDataLogger.mom</key>
 		<data>
-		r70zK0kwEsR/ILrIb+MobTMHMZ0=
+		LsfVCKWh1JbZAWap529cvzSsVn0=
 		</data>
 		<key>SwipboxLoggerDataModel.momd/VersionInfo.plist</key>
 		<data>
@@ -75,7 +75,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			iubUg4OUf7UYGw39XIfJkeGA5GdqXWJitSpqA/69O6o=
+			Lyhr2pLfloI/8F8ltCVlLjeEn2Z0K+Nzi1mXzIxVmV0=
 			</data>
 		</dict>
 		<key>Headers/SwipBoxSDK.h</key>
@@ -89,84 +89,84 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			s+gOzbJvEsXAECYGmo8CpzOwYGy8IwwK6bhkPlgWxhM=
+			zpTOxYmn94kThymlS+W8ozOZ/gDkpaoxz43bzQyo13c=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			e5PMoxPqeIG7yEsy5t7SxbmEcHfBiEsp/6DzH/lH1Pc=
+			7Rfk5BfY4RtcR4g5fvWr6hLQX29CK98uPmaSP9GcxYg=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6Q8TN0TikXmh60mZ8JHLe0Gg5NIuTcvLFY4NMC55KXM=
+			FNm2WIr/gw/gqLqeUlxfsxvloouHmTao5dBwOy6fTzw=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			e5PMoxPqeIG7yEsy5t7SxbmEcHfBiEsp/6DzH/lH1Pc=
+			7Rfk5BfY4RtcR4g5fvWr6hLQX29CK98uPmaSP9GcxYg=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-watchos-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			C/HoxI5yJ0HBg3OfMC7U59TvFwXZBnVo2qF/Gjc4KY8=
+			nU0IRyGy7FQVQWGbe5aI/2SlGoVULwwW+SnLvCNabVY=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			s+gOzbJvEsXAECYGmo8CpzOwYGy8IwwK6bhkPlgWxhM=
+			zpTOxYmn94kThymlS+W8ozOZ/gDkpaoxz43bzQyo13c=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2UtfpIGbERy3Bl2Y6oiYWCN//we2ou95Qxk8Ju/myXU=
+			Yk4F/klkbfTSYFCIHYgw/jc7wcHeQKg6WDjKhJjUni8=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5q3JE+xSoTxSdqU5l4dOUIkLx9frHoS1AiUPvVBediU=
+			6QVbGunsaNRJn5V5WvchcoIl3HOXCu+G5tncEaTnsG8=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2UtfpIGbERy3Bl2Y6oiYWCN//we2ou95Qxk8Ju/myXU=
+			Yk4F/klkbfTSYFCIHYgw/jc7wcHeQKg6WDjKhJjUni8=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-watchos-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AwcPZ4Zwp9ED+hR/FXZqe4fQKuImFIi9kvO4TJdkBZE=
+			vZbsHT1PGGM95HsGMQ8r4DIPpBiOieOv5ljfKEJBpXo=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vUrC9a70q47cWnhBOCG5uD/9oImXOlvt1HtpEZWTQbY=
+			4IROvWo6QVTwEmVc765snwv2yOE/4nungQHHnY76NK8=
 			</data>
 		</dict>
 		<key>SwipboxLoggerDataModel.momd/CoreDataLogger.mom</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WUiJ9oAWm3L1n8TvgMhSh3FXuo1PaXxTwVfEhunVYDo=
+			Ovj8iUrzTD7BDojafOkLzlW0eThvH73wGI7KZOmylm8=
 			</data>
 		</dict>
 		<key>SwipboxLoggerDataModel.momd/VersionInfo.plist</key>

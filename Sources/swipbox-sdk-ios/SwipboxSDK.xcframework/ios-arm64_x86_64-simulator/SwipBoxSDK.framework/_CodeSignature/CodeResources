@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/SwipBoxSDK-Swift.h</key>
 		<data>
-		+pWitUo9MFqOgraHKD7Z8t34hpU=
+		DIX6cvn9gBcRcQr6Rz6IqVBi/3c=
 		</data>
 		<key>Headers/SwipBoxSDK.h</key>
 		<data>
@@ -14,55 +14,55 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		LHGLqO+6YZMolaVFtTQ0LvhZmTc=
+		AU5e5/nay39vQAFTQpVuRQ8q8Hg=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		h6YD2p1tKnKxIfpQ2D3PHjbULgY=
+		zwQ7jUEE9Cv43uO8H5TOpBWhMLE=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		pvGOYtzz7Utno9YDWpjMtCf1N14=
+		P80tH7NPgxDyvuD31JtqqrkDQo4=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		NsyZQZtavo3bUxXAjjdowKt1zlY=
+		75qaX8aFAs2AO2NVgaDciYk3nrw=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		pvGOYtzz7Utno9YDWpjMtCf1N14=
+		P80tH7NPgxDyvuD31JtqqrkDQo4=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		D34lqQsEZbSr3MLwiH/tkSV+wrg=
+		DLqGstencqE7Kp8DfGPx9ZR03So=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		h6YD2p1tKnKxIfpQ2D3PHjbULgY=
+		zwQ7jUEE9Cv43uO8H5TOpBWhMLE=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		6pk71BwYmAamqTVB8CIdl3oNuN4=
+		l2YQ98FYN2EfkLZ6GD2hrMLXxss=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		RTyZkXRBO8EvB3i1WqXbMMYTEpk=
+		amrYak6xXT+7O/0jGrewAZ4ZC4c=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		6pk71BwYmAamqTVB8CIdl3oNuN4=
+		l2YQ98FYN2EfkLZ6GD2hrMLXxss=
 		</data>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		rDre21OF7Ui348HVcZrKpWWIZxY=
+		fluE0lEO3wZRttuZ/qDbLepnupI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
-		2ouNz93yQukaJUc/a3bDJsabQtE=
+		NTvblni2mW/zMRvRp2ZcLFdA6h8=
 		</data>
 		<key>SwipboxLoggerDataModel.momd/CoreDataLogger.mom</key>
 		<data>
-		r70zK0kwEsR/ILrIb+MobTMHMZ0=
+		LsfVCKWh1JbZAWap529cvzSsVn0=
 		</data>
 		<key>SwipboxLoggerDataModel.momd/VersionInfo.plist</key>
 		<data>
@@ -75,7 +75,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			R0hGdijx60mONTTAbrsM1FsaPLTqaFPqENWrLBwcJv8=
+			LdyPsFmwLzlgBqQnWLH2nPU/s4tvdbO+ohe6OVHOqeg=
 			</data>
 		</dict>
 		<key>Headers/SwipBoxSDK.h</key>
@@ -89,84 +89,84 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			R79zxx/Tt3tMPwoP7AS60ZEgU3RLbeqFUEe20c5emVA=
+			vCevOQF09nleLe/iMRdm9T5KO0Lvad+t+t5GAzvKPbw=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YEhO4VP2sFQfMbtBmvwBVxhZX1tBDuYsmmte41gMaDc=
+			h/KMnfMaCnXLGRco+K+qyvtS5rhbVUfCg3qVrIjOT90=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dVjCZuXkU4OUP6WR/UrCeopX3A67HRIqDXn9c5u8w3c=
+			WPjEhoGmqMEWOeALPwbye/j0IpN+UlNZG3uXfgGroK4=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YEhO4VP2sFQfMbtBmvwBVxhZX1tBDuYsmmte41gMaDc=
+			h/KMnfMaCnXLGRco+K+qyvtS5rhbVUfCg3qVrIjOT90=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JkY8jz3+Xk75LTkekUKpGDouLSEgLbuKSWoYL/T1fqg=
+			bVx9m/FvXApz60+MH5zNbi2aVZM6UyR8xP0QXw49iMo=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			R79zxx/Tt3tMPwoP7AS60ZEgU3RLbeqFUEe20c5emVA=
+			vCevOQF09nleLe/iMRdm9T5KO0Lvad+t+t5GAzvKPbw=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fFZGmBzPfdqcXzEIq66QQdsYz+X7GwMWhjkFe/Lg3iE=
+			+GdGjoX3SpupU18cUebkTD/JXB53oEIkziraYwz9MPE=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SXzcXLdapaoFRY6jApy25NT9+yrnAqWC0ybr9RYh/F0=
+			FIIEbrxP/Ka6EbujX/gbHAH808BWa7dOIn6O+XLkChI=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fFZGmBzPfdqcXzEIq66QQdsYz+X7GwMWhjkFe/Lg3iE=
+			+GdGjoX3SpupU18cUebkTD/JXB53oEIkziraYwz9MPE=
 			</data>
 		</dict>
 		<key>Modules/SwipBoxSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dDH2qEuq0NZfE3MDIOZU9eOric2D6fdpUeUCwp21JQY=
+			Sk6kEH3Lg0GjPRobG44Pn0k5aeGYWMbqDrVXuF9v4aM=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vUrC9a70q47cWnhBOCG5uD/9oImXOlvt1HtpEZWTQbY=
+			4IROvWo6QVTwEmVc765snwv2yOE/4nungQHHnY76NK8=
 			</data>
 		</dict>
 		<key>SwipboxLoggerDataModel.momd/CoreDataLogger.mom</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WUiJ9oAWm3L1n8TvgMhSh3FXuo1PaXxTwVfEhunVYDo=
+			Ovj8iUrzTD7BDojafOkLzlW0eThvH73wGI7KZOmylm8=
 			</data>
 		</dict>
 		<key>SwipboxLoggerDataModel.momd/VersionInfo.plist</key>
